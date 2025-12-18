@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بحث الحسابات</title>
+<style>
+body{font-family:Arial;background:#f2f4f8;padding:15px}
+input{width:100%;padding:14px;font-size:18px}
+.card{background:#fff;padding:12px;margin-top:10px;border-radius:8px}
+</style>
+</head>
+<body>
+
+<h2>🔍 البحث بالاسم</h2>
+<input id="search" placeholder="اكتب الاسم">
+<div id="results"></div>
+
+<script>
+const url = "https://opensheet.elk.sh/1YJWo0UzYfomauMyvSElVNzGJdb0-TE7m/Sheet1";
+fetch(url).then(r=>r.json()).then(data=>{
+document.getElementById("search").addEventListener("input",e=>{
+const v=e.target.value.toLowerCase();
+const r=document.getElementById("results");
+r.innerHTML="";
+data.filter(x=>Object.values(x).join(" ").toLowerCase().includes(v))
+.forEach(x=>{
+r.innerHTML+=`<div class="card">${
+Object.entries(x).map(([k,v])=>`<b>${k}</b>: ${v}<br>`).join("")
+}</div>`;
+});
+});
+});
+</script>
+
+</body>
+</html>
